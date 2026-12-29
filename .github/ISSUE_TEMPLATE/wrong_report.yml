@@ -1,0 +1,35 @@
+name: Wrong report
+description: runpls missed a problem or reported one that does not exist
+labels: [bug]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: What did runpls print?
+      description: The output of `runpls --no-color`. It contains names of variables, but no values.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What would have been right?
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Which repo is it?
+      description: A link if it is public. Otherwise, please paste the file in question below.
+  - type: textarea
+    id: file
+    attributes:
+      label: The file that runpls misread
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: runpls 0.1.0, macOS 26
+    validations:
+      required: true

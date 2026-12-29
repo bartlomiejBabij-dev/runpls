@@ -1,0 +1,21 @@
+name: Support another tool
+description: A language, package manager or service that runpls should know about
+labels: [enhancement]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which one?
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Which files reveal that a repo uses it?
+      description: And where do they say which version is needed?
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: A public repo that uses it

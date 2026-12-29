@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+
+# Tools
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets never belong here
+.env
+.env.*
+!.env.example

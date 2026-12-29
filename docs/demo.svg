@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 566" width="800" height="566" role="img" aria-label="runpls lists what keeps a project from running, each line with the command that helps">
+<title>runpls lists what keeps a project from running, each line with the command that helps</title>
+<style>
+text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.a0{animation:a0 14s step-end infinite}@keyframes a0{0%{opacity:0}4.29%{opacity:1}}
+.a1{animation:a1 14s step-end infinite}@keyframes a1{0%{opacity:0}5.07%{opacity:1}}
+.a2{animation:a2 14s step-end infinite}@keyframes a2{0%{opacity:0}5.86%{opacity:1}}
+.a3{animation:a3 14s step-end infinite}@keyframes a3{0%{opacity:0}6.64%{opacity:1}}
+.a4{animation:a4 14s step-end infinite}@keyframes a4{0%{opacity:0}7.43%{opacity:1}}
+.a5{animation:a5 14s step-end infinite}@keyframes a5{0%{opacity:0}8.21%{opacity:1}}
+.a6{animation:a6 14s step-end infinite}@keyframes a6{0%{opacity:0}12.14%{opacity:1}}
+.a7{animation:a7 14s step-end infinite}@keyframes a7{0%{opacity:0}13.36%{opacity:1}}
+.a8{animation:a8 14s step-end infinite}@keyframes a8{0%{opacity:0}14.57%{opacity:1}}
+.a9{animation:a9 14s step-end infinite}@keyframes a9{0%{opacity:0}15.79%{opacity:1}}
+.a10{animation:a10 14s step-end infinite}@keyframes a10{0%{opacity:0}17.00%{opacity:1}}
+.a11{animation:a11 14s step-end infinite}@keyframes a11{0%{opacity:0}18.21%{opacity:1}}
+.a12{animation:a12 14s step-end infinite}@keyframes a12{0%{opacity:0}19.43%{opacity:1}}
+.a13{animation:a13 14s step-end infinite}@keyframes a13{0%{opacity:0}20.64%{opacity:1}}
+.a14{animation:a14 14s step-end infinite}@keyframes a14{0%{opacity:0}21.86%{opacity:1}}
+.a15{animation:a15 14s step-end infinite}@keyframes a15{0%{opacity:0}23.07%{opacity:1}}
+.a16{animation:a16 14s step-end infinite}@keyframes a16{0%{opacity:0}24.29%{opacity:1}}
+.a17{animation:a17 14s step-end infinite}@keyframes a17{0%{opacity:0}25.50%{opacity:1}}
+.a18{animation:a18 14s step-end infinite}@keyframes a18{0%{opacity:0}26.71%{opacity:1}}
+.a19{animation:a19 14s step-end infinite}@keyframes a19{0%{opacity:0}27.93%{opacity:1}}
+.a20{animation:a20 14s step-end infinite}@keyframes a20{0%{opacity:0}29.14%{opacity:1}}
+.a21{animation:a21 14s step-end infinite}@keyframes a21{0%{opacity:0}30.36%{opacity:1}}
+.a22{animation:a22 14s step-end infinite}@keyframes a22{0%{opacity:0}31.57%{opacity:1}}
+.a23{animation:a23 14s step-end infinite}@keyframes a23{0%{opacity:0}32.79%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="800" height="566" rx="10" fill="#0d1117"/>
+<rect x=".5" y=".5" width="799" height="565" rx="9.5" fill="none" stroke="#30363d"/>
+<circle cx="24" cy="24" r="6" fill="#ff5f57"/><circle cx="44" cy="24" r="6" fill="#febc2e"/><circle cx="64" cy="24" r="6" fill="#28c840"/>
+<text x="24.0" y="78" fill="#3fb950" font-weight="600" textLength="8.4">$</text>
+<g class="a0"><text x="40.8" y="78" fill="#f0f6fc" font-weight="600" textLength="8.4">r</text></g>
+<g class="a1"><text x="49.2" y="78" fill="#f0f6fc" font-weight="600" textLength="8.4">u</text></g>
+<g class="a2"><text x="57.6" y="78" fill="#f0f6fc" font-weight="600" textLength="8.4">n</text></g>
+<g class="a3"><text x="66.0" y="78" fill="#f0f6fc" font-weight="600" textLength="8.4">p</text></g>
+<g class="a4"><text x="74.4" y="78" fill="#f0f6fc" font-weight="600" textLength="8.4">l</text></g>
+<g class="a5"><text x="82.8" y="78" fill="#f0f6fc" font-weight="600" textLength="8.4">s</text></g>
+<g class="a6"><text x="40.8" y="120" fill="#f0f6fc" font-weight="600" textLength="33.6">shop</text><text x="91.2" y="120" fill="#7d8590" textLength="193.2">Node.js, Docker Compose</text></g>
+<g class="a7"><text x="40.8" y="162" fill="#f85149" font-weight="600" textLength="8.4">✗</text><text x="57.6" y="162" fill="#c9d1d9" textLength="33.6">node</text><text x="175.2" y="162" fill="#c9d1d9" textLength="159.6">22.21.0, needs &gt;=24</text><text x="343.2" y="162" fill="#7d8590" textLength="252.0">(engines.node in package.json)</text></g>
+<g class="a8"><text x="175.2" y="183" fill="#c9d1d9" textLength="8.4">→</text><text x="192.0" y="183" fill="#79c0ff" textLength="117.6">nvm install 24</text></g>
+<g class="a9"><text x="40.8" y="204" fill="#3fb950" font-weight="600" textLength="8.4">✓</text><text x="57.6" y="204" fill="#c9d1d9" textLength="33.6">pnpm</text><text x="175.2" y="204" fill="#c9d1d9" textLength="58.8">10.28.0</text></g>
+<g class="a10"><text x="40.8" y="225" fill="#3fb950" font-weight="600" textLength="8.4">✓</text><text x="57.6" y="225" fill="#c9d1d9" textLength="50.4">docker</text><text x="175.2" y="225" fill="#c9d1d9" textLength="126.0">29.1.0, running</text></g>
+<g class="a11"><text x="40.8" y="246" fill="#f85149" font-weight="600" textLength="8.4">✗</text><text x="57.6" y="246" fill="#c9d1d9" textLength="33.6">.env</text><text x="175.2" y="246" fill="#c9d1d9" textLength="327.6">missing, .env.example lists 3 variables</text></g>
+<g class="a12"><text x="175.2" y="267" fill="#c9d1d9" textLength="8.4">→</text><text x="192.0" y="267" fill="#79c0ff" textLength="168.0">cp .env.example .env</text></g>
+<g class="a13"><text x="40.8" y="288" fill="#f85149" font-weight="600" textLength="8.4">✗</text><text x="57.6" y="288" fill="#c9d1d9" textLength="100.8">node_modules</text><text x="175.2" y="288" fill="#c9d1d9" textLength="109.2">not installed</text><text x="292.8" y="288" fill="#7d8590" textLength="134.4">(pnpm-lock.yaml)</text></g>
+<g class="a14"><text x="175.2" y="309" fill="#c9d1d9" textLength="8.4">→</text><text x="192.0" y="309" fill="#79c0ff" textLength="100.8">pnpm install</text></g>
+<g class="a15"><text x="40.8" y="330" fill="#d29922" font-weight="600" textLength="8.4">!</text><text x="57.6" y="330" fill="#c9d1d9" textLength="75.6">port 8025</text><text x="175.2" y="330" fill="#c9d1d9" textLength="520.8">taken by mailpit (pid 4711), but Compose service mail wants it</text></g>
+<g class="a16"><text x="175.2" y="351" fill="#c9d1d9" textLength="8.4">→</text><text x="192.0" y="351" fill="#7d8590" textLength="445.2">stop that program, or change the port in compose.yaml</text></g>
+<g class="a17"><text x="40.8" y="372" fill="#3fb950" font-weight="600" textLength="8.4">✓</text><text x="57.6" y="372" fill="#c9d1d9" textLength="33.6">port</text><text x="175.2" y="372" fill="#c9d1d9" textLength="235.2">5432 is available to Compose</text></g>
+<g class="a18"><text x="40.8" y="393" fill="#f85149" font-weight="600" textLength="8.4">✗</text><text x="57.6" y="393" fill="#c9d1d9" textLength="84.0">PostgreSQL</text><text x="175.2" y="393" fill="#c9d1d9" textLength="277.2">nothing answers on localhost:5432</text><text x="460.8" y="393" fill="#7d8590" textLength="252.0">(DATABASE_URL in .env.example)</text></g>
+<g class="a19"><text x="175.2" y="414" fill="#c9d1d9" textLength="8.4">→</text><text x="192.0" y="414" fill="#79c0ff" textLength="193.2">docker compose up -d db</text></g>
+<g class="a20"><text x="40.8" y="456" fill="#f85149" font-weight="600" textLength="8.4">✗</text><text x="57.6" y="456" fill="#f0f6fc" font-weight="600" textLength="260.4">Not yet: 4 blockers, 1 warning.</text></g>
+<g class="a21"><text x="57.6" y="477" fill="#79c0ff" textLength="100.8">runpls --fix</text><text x="166.8" y="477" fill="#c9d1d9" textLength="226.8">can take care of 2 of them.</text></g>
+<g class="a22"><text x="40.8" y="519" fill="#c9d1d9" textLength="159.6">Then start it with:</text></g>
+<g class="a23"><text x="57.6" y="540" fill="#79c0ff" textLength="67.2">pnpm dev</text></g>
+</svg>

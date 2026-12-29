@@ -1,0 +1,29 @@
+name: Release
+
+# Publishing a release on GitHub attaches runpls.pyz to it, which is what install.sh fetches.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m unittest
+      - run: python scripts/build_pyz.py
+      - name: Check that the tag and the version agree
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$(python dist/runpls.pyz --version)" = "runpls ${TAG#v}"
+      - name: Attach the file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/runpls.pyz --clobber

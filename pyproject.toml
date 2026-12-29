@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "runpls"
+dynamic = ["version"]
+description = "Find out why a repo won't run on your machine, and how to fix it."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "bartlomiejBabij-dev" }]
+keywords = ["cli", "developer-tools", "doctor", "dotenv", "environment", "onboarding", "setup"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+runpls = "runpls.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bartlomiejBabij-dev/runpls"
+Issues = "https://github.com/bartlomiejBabij-dev/runpls/issues"
+Changelog = "https://github.com/bartlomiejBabij-dev/runpls/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "runpls/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/runpls", "/tests", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PIE", "RET", "RUF", "SIM", "UP"]
+ignore = [
+    "B905", # zip(strict=) needs Python 3.10
+    "RUF001", # the check marks are meant to be there
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["runpls"]
