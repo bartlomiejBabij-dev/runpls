@@ -1,3 +1,4 @@
+import os
 import unittest
 
 from runpls.checks.python import CHECK, _fingerprint
@@ -156,7 +157,8 @@ class PackagesTest(RepoTestCase):
     def test_finds_the_environment_poetry_keeps_elsewhere(self) -> None:
         root = self.folder({"pyproject.toml": '[tool.poetry]\nname = "My.App"', "poetry.lock": ""})
         home = self.folder()
-        name = f".cache/pypoetry/virtualenvs/my-app-{_fingerprint(str(root))}-py3.12"
+        fingerprint = _fingerprint(os.path.normcase(root))
+        name = f".cache/pypoetry/virtualenvs/my-app-{fingerprint}-py3.12"
         self.write(home, {f"{name}/pyvenv.cfg": "version = 3.12.1", f"{name}/bin/python": ""})
         machine = FakeMachine({**PYTHON, "poetry": "Poetry (version 2.0.0)"}, home=home)
         results = {result.name: result for result in CHECK.run(Repo(root), machine)}
@@ -190,6 +192,32 @@ class CommandsTest(RepoTestCase):
     def test_projects_without_dependencies_need_no_environment(self) -> None:
         files = {"requirements.txt": "", "main.py": 'if __name__ == "__main__": pass'}
         self.assertEqual(self.start(files), ["python3 main.py"])
+
+
+class WindowsTest(RepoTestCase):
+    windows = True
+
+    def test_virtualenvs_are_laid_out_differently(self) -> None:
+        files = {"requirements.txt": "flask\n", "main.py": "app = FastAPI()"}
+        root = self.folder(files)
+        result = {result.name: result for result in CHECK.run(Repo(root), FakeMachine(PYTHON))}
+        fix = r"python3 -m venv .venv && .venv\Scripts\python -m pip install -r requirements.txt"
+        self.assertResult(result[".venv"], FAIL, "not created", fix)
+        self.assertEqual(
+            list(CHECK.start(Repo(root), FakeMachine(PYTHON))),
+            [r".venv\Scripts\uvicorn main:app --reload"],
+        )
+
+    def test_recognizes_one_that_is_complete(self) -> None:
+        site = ".venv/Lib/site-packages/flask-3.0.0.dist-info/METADATA"
+        files = {
+            "requirements.txt": "flask\n",
+            ".venv/pyvenv.cfg": "version = 3.12.1",
+            ".venv/Scripts/python.exe": "",
+            site: "",
+        }
+        result = self.run_check(CHECK, files, FakeMachine(PYTHON))[".venv"]
+        self.assertResult(result, OK, "up to date")
 
 
 if __name__ == "__main__":

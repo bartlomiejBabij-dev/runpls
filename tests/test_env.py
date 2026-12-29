@@ -92,6 +92,17 @@ class TemplateTest(RepoTestCase):
         self.assertNotIn(secret, repr(self.env(files, D=secret)))
 
 
+class WindowsTest(RepoTestCase):
+    windows = True
+
+    def test_there_is_no_grep(self) -> None:
+        files = {"api/package.json": "{}", "api/.env.example": "A=\nB=\n", "api/.env": "A=1\n"}
+        fix = self.run_check(CHECK, files)["api/.env"].fix
+        self.assertEqual(fix.text, "copy the 1 missing line from api/.env.example")
+        self.assertFalse(fix.is_command)
+        self.assertEqual(fix.steps, (("add-variables", ".env.example", ".env", "B"),))
+
+
 class CodeTest(RepoTestCase):
     def variables(self, files: Files, **env: str) -> str:
         result = self.run_check(CHECK, files, FakeMachine(env=env)).get("variables")

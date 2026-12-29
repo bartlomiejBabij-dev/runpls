@@ -50,7 +50,7 @@ class CliTest(RepoTestCase):
             [sys.executable, "-m", "runpls", *args],
             cwd=root,
             env={name: value for name, value in env.items() if value is not None},
-            stdin=subprocess.DEVNULL,
+            input="",  # a pipe, because Windows takes its null device for a terminal
             capture_output=True,
             encoding="utf-8",
         )

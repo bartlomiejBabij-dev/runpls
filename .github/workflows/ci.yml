@@ -16,15 +16,15 @@ jobs:
   test:
     name: Python ${{ matrix.python }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.experimental || false }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        python: ["3.9", "3.11", "3.14"]
         include:
+          - { os: ubuntu-24.04, python: "3.9" } # newer images have no Python 3.9
+          - { os: ubuntu-latest, python: "3.11" }
+          - { os: ubuntu-latest, python: "3.14" }
           - { os: macos-latest, python: "3.14" }
-          - { os: windows-latest, python: "3.14", experimental: true }
+          - { os: windows-latest, python: "3.14" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,7 +33,8 @@ jobs:
       - run: python -m unittest
       - run: python scripts/build_pyz.py
       - name: The packed file checks this very repo
-        run: python dist/runpls.pyz --strict
+        # Windows has no make, which is worth a warning, so it is not strict there.
+        run: python dist/runpls.pyz ${{ runner.os != 'Windows' && '--strict' || '' }}
 
   lint:
     runs-on: ubuntu-latest

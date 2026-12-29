@@ -142,7 +142,7 @@ def _fix(report: Report, root: Path, args: argparse.Namespace) -> Report:
             break
         for fix in fixes:
             attempted.add(fix)
-            _say(f"\n$ {clean(fix.text)}")
+            _say(f"\n{'$ ' if fix.is_command else ''}{clean(fix.text)}")
             try:
                 apply(fix, root, Machine())
             except FixFailed as error:

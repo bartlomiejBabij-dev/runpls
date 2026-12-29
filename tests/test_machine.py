@@ -4,7 +4,6 @@ import os
 import socket
 import sys
 import unittest
-from pathlib import Path
 from unittest import mock
 
 from runpls.machine import Machine, Output
@@ -66,20 +65,19 @@ class CommandTest(RepoTestCase):
 class VirtualenvTest(unittest.TestCase):
     """`uvx runpls` must not mistake its own Python for the user's."""
 
-    def path(self, prefix: str, **env: str) -> str:
-        own, other = str(Path(prefix, "bin")), str(Path("/usr/bin"))
-        path = os.pathsep.join((own, other))
-        with (
-            mock.patch.object(sys, "prefix", prefix),
-            mock.patch.object(sys, "base_prefix", "/usr"),
-        ):
-            return Machine(env={"PATH": path, **env}).env["PATH"]
+    OURS = os.path.abspath("/cache/uvx")
+    USERS = os.path.abspath("/usr/bin")
+
+    def path(self, **env: str) -> "list[str]":
+        path = os.pathsep.join((os.path.join(self.OURS, "bin"), self.USERS))
+        with mock.patch.object(sys, "prefix", self.OURS):
+            return Machine(env={"PATH": path, **env}).env["PATH"].split(os.pathsep)
 
     def test_hides_the_environment_it_runs_in(self) -> None:
-        self.assertEqual(self.path("/cache/uvx"), str(Path("/usr/bin")))
+        self.assertEqual(self.path(), [self.USERS])
 
     def test_unless_the_user_activated_it(self) -> None:
-        self.assertIn("project", self.path("/project/.venv", VIRTUAL_ENV="/project/.venv"))
+        self.assertEqual(len(self.path(VIRTUAL_ENV=self.OURS)), 2)
 
 
 class PortTest(unittest.TestCase):

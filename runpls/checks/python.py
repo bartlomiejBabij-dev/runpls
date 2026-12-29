@@ -12,6 +12,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
+from .. import model
 from ..machine import Machine, Tool
 from ..model import Area, Fix, Result, Status, Step, in_folder, shell_join
 from ..parsers import parse_tool_versions
@@ -20,7 +21,6 @@ from .common import Check, Need, install_for, judge, plural, suggest, summarize,
 
 PYTHON_VERSIONS = ("3.13", "3.12", "3.14", "3.11", "3.10", "3.9", "3.8")
 MARKERS = {"requirements.txt", "setup.py", "Pipfile", "environment.yml", "uv.lock", "poetry.lock"}
-WINDOWS = os.name == "nt"
 
 # Files that usually hold the application object, most specific framework first.
 ENTRY_FILES = (
@@ -64,7 +64,7 @@ class Environment:
 
     @property
     def python(self) -> Path:
-        return self.path / ("Scripts/python.exe" if WINDOWS else "bin/python")
+        return self.path / ("Scripts/python.exe" if model.WINDOWS else "bin/python")
 
 
 def check(repo: Repo, machine: Machine) -> Iterator[Result]:
@@ -265,7 +265,7 @@ def _tool_environments(repo: Repo, machine: Machine, project: Project) -> Iterat
             if cache:
                 yield from Path(cache, "virtualenvs").glob(f"{glob.escape(prefix)}*")
     elif project.tool == "pipenv":
-        default = ".virtualenvs" if WINDOWS else ".local/share/virtualenvs"
+        default = ".virtualenvs" if model.WINDOWS else ".local/share/virtualenvs"
         home = Path(machine.env.get("WORKON_HOME") or machine.home / default)
         path = home / f"{folder.name}-{_fingerprint(str(folder / 'Pipfile'))}"
         if path.is_dir():
@@ -297,7 +297,7 @@ def _install_step(repo: Repo, project: Project, folder: str = ".venv") -> Step:
 
 
 def _executable(folder: str, name: str) -> str:
-    return rf"{folder}\Scripts\{name}" if WINDOWS else f"{folder}/bin/{name}"
+    return rf"{folder}\Scripts\{name}" if model.WINDOWS else f"{folder}/bin/{name}"
 
 
 def _create_steps(repo: Repo, project: Project, interpreter: Tool) -> tuple[Step, ...]:
@@ -306,7 +306,7 @@ def _create_steps(repo: Repo, project: Project, interpreter: Tool) -> tuple[Step
         return (install,)
     needs = _python_needs(repo, project)
     command = interpreter.command
-    if judge("python", interpreter, needs, Fix("")).status is Status.FAIL and not WINDOWS:
+    if judge("python", interpreter, needs, Fix("")).status is Status.FAIL and not model.WINDOWS:
         # By the time these steps run, the version suggested above will be there.
         command = "python" + ".".join(suggest(needs, PYTHON_VERSIONS).split(".")[:2])
     return ((command, "-m", "venv", ".venv"), install)
@@ -527,7 +527,7 @@ def _in_environment(repo: Repo, machine: Machine, project: Project, command: Ste
         if environment or _requirements(repo, project)[0]:
             folder = (environment.folder if environment else "") or ".venv"
             command = (_executable(folder, command[0]), *command[1:])
-        elif command[0] == "python" and not WINDOWS:
+        elif command[0] == "python" and not model.WINDOWS:
             command = ("python3", *command[1:])
     return Fix.run(command, cwd=project.directory).text
 

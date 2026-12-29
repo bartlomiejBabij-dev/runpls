@@ -7,7 +7,9 @@ import tempfile
 import unittest
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from unittest import mock
 
+from runpls import model
 from runpls.checks.common import Check
 from runpls.machine import Machine, Output
 from runpls.model import Result, Status
@@ -62,6 +64,12 @@ class FakeMachine(Machine):
 
 class RepoTestCase(unittest.TestCase):
     maxDiff = None
+    windows = False  # commands look different there, wherever the tests themselves run
+
+    def setUp(self) -> None:
+        pretend = mock.patch.object(model, "WINDOWS", self.windows)
+        pretend.start()
+        self.addCleanup(pretend.stop)
 
     def folder(self, files: Files | None = None) -> Path:
         """Create a folder called `demo` with the given files. Dicts are written as JSON."""

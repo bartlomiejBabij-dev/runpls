@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import enum
 import os
+import re
 import shlex
-import subprocess
 from dataclasses import dataclass
 
 Step = tuple[str, ...]
+
+WINDOWS = os.name == "nt"
+# Even between double quotes, at least one shell on Windows gives these a meaning.
+_NEVER_LITERAL = re.compile('[\x00-\x1f"$`%!\u201c-\u201e]')
 
 
 class Status(enum.Enum):
@@ -28,7 +32,18 @@ class Area(enum.IntEnum):
 
 
 def shell_join(step: Step) -> str:
-    return subprocess.list2cmdline(step) if os.name == "nt" else shlex.join(step)
+    """A command to paste into a shell, harmless whatever a repository calls its folders."""
+    return " ".join(map(_quote_for_windows, step)) if WINDOWS else shlex.join(step)
+
+
+def _quote_for_windows(word: str) -> str:
+    """Quote so that a word is harmless in cmd, PowerShell and Git Bash, whichever it will be.
+
+    What cannot be quoted for all of them becomes a `?`, which `cd` takes for any character.
+    """
+    if re.fullmatch(r"[\w+=:./\\~-]+", word, re.ASCII):
+        return word
+    return f'"{_NEVER_LITERAL.sub("?", word)}"'
 
 
 def in_folder(folder: str, command: str) -> str:

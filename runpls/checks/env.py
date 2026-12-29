@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Iterator
 
+from .. import model
 from ..machine import Machine
 from ..model import Area, Fix, Result, Status, in_folder
 from ..parsers import parse_dotenv
@@ -152,8 +153,9 @@ def _check_template(
 def _add(names: list[str], source: str, target: str, directory: str) -> Fix:
     """Copy the missing lines over. Names consist of word characters, so no quoting."""
     steps = (("add-variables", source, target, *names),)
-    if len(names) > 3:  # nobody wants to read, let alone type, that command
-        text = f"copy the {len(names)} missing lines from {join(directory, source)}"
+    # Nobody wants to read, let alone type, a long command, and Windows comes without grep.
+    if len(names) > 3 or model.WINDOWS:
+        text = f"copy the {plural(len(names), 'missing line')} from {join(directory, source)}"
         return Fix(text, steps, directory, is_command=False)
     text = f"grep -E '^({'|'.join(names)})=' {source} >> {target}"
     return Fix(in_folder(directory, text), steps, directory)

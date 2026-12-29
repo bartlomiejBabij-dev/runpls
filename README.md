@@ -211,7 +211,8 @@ reliable, and so does bad news.
 **Can I configure it?** No. If a repo's own files do not make clear what it needs, fixing those
 files helps everyone, not only the people who use runpls.
 
-**Does it work on Windows?** It should, but consider it experimental. Linux and macOS come first.
+**Does it work on Windows?** It should: the tests run there as well. But it was built on Linux, so
+please report whatever looks odd.
 
 ## Contributing
 
